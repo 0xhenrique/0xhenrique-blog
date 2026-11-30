@@ -1,6 +1,6 @@
 * 0xhenrique Blog
 
-Repository for my personal blog: https://blog.0xhenrique.org/ 
+Repository for my personal blog: https://blog.unsubstantiate.com/ 
 
 |-----------+-------------------------------------------------------|
 | Directory | Content                                               |
