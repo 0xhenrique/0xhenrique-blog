@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Henrique">
+<title>Global Install NPM Packages on GNU Guix</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="0xhenrique" href="../rss.xml">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<nav>
+<a href="../index.html"><b>0xhenrique</b></a>
+<a href="../archive.html">archive</a>
+<a href="../rss.xml">rss</a>
+<a href="../about.html">about</a>
+<button id="theme-toggle" type="button" title="Toggle dark mode">&#9680;</button>
+</nav>
+<hr>
+<main>
+<article>
+<h1>Global Install NPM Packages on GNU Guix</h1>
+<p class="dim">05 Dec 2025</p>
+<p>
+This post is not exactly a tutorial, but rather a record for myself. I've already needed to configure npm on Guix a few times and, inevitably, I ended up forgetting the steps when I installed the system again. To avoid wasting time in the future, I leave here the procedure that always solves the problem for me.
+</p>
+
+<p>
+When trying to install packages globally with npm, the error is usually this:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-nil"><code>home@user ~/workspace/dump$ npm i --global @volar/typescript
+npm error code ENOENT
+npm error syscall mkdir
+npm error path /gnu/store/7wn5cq17bjndjxqpzlp6icyyyfxz36bf-node-22.14.0/lib/node_modules/@volar
+npm error errno -2
+npm error enoent ENOENT: no such file or directory, mkdir '/gnu/store/...'
+npm error enoent This is related to npm not being able to find a file.
+npm error A complete log of this run can be found in: /home/user/.npm/_logs/2025-12-05T18_11_26_115Z-debug-0.log
+</code></pre>
+</div>
+
+<p>
+The problem happens because Guix, like NixOS, keeps the /gnu/store directory immutable. npm tries to write there and fails. The practical solution is to redirect global packages to a directory in $HOME.
+</p>
+<div id="outline-container-org4102996" class="outline-2">
+<h2 id="org4102996">Step by step</h2>
+<div class="outline-text-2" id="text-org4102996">
+<div class="org-src-container">
+<pre class="src src-nil"><code># Create a directory for global packages:
+mkdir ~/.npm-global
+  
+# Configure npm prefix:
+npm config set prefix '~/.npm-global'
+  
+# Add the new path to PATH:
+export PATH="$HOME/.npm-global/bin:$PATH"
+  
+# Confirm that the configuration has been applied:
+npm config get prefix
+/home/user/.npm-global
+  
+# Install the desired package:
+npm install -g @volar/typescript
+added 5 packages in 1s
+</code></pre>
+</div>
+
+<p>
+There are other ways around this limitation, but working with npm (and other package managers) in Guix can be a bit of a pain. This simple adjustment is often enough to avoid headaches in most cases.
+</p>
+</div>
+</div>
+</article>
+<p class="dim">Tags: <a href="../tags/web.html">web</a>, <a href="../tags/guix.html">guix</a></p>
+
+</main>
+<hr>
+<footer class="dim">Generated with GNU Emacs and Org mode.</footer>
+<script>document.getElementById('theme-toggle').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=d?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}</script>
+</body>
+</html>

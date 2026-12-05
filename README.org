@@ -7,11 +7,13 @@ Repository for my personal blog: https://blog.unsubstantiate.com/
 |-----------+-------------------------------------------------------|
 | /blog     | The HTML generated from the org files                 |
 | /posts    | The actual org files from which the HTML is generated |
+| /static   | Files copied as-is to the site root (favicon, images) |
 |-----------+-------------------------------------------------------|
 
-=<M-x> org-static-blog-publish RET= to build everything.
+=<M-x> ssg-build RET= to build everything (see =../static-site-generator=).
+Add =#+draft: t= to a post's header to leave it out of the build.
 
 *** Update website using Neocities CLI
 =neocities push blog/=
 
-Created using GNU Emacs and [[https://github.com/bastibe/org-static-blog][org-static-blog]]. 
+Created using GNU Emacs and Org mode.

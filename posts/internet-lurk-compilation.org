@@ -1,7 +1,6 @@
 #+title: Internet Lurk Compilation #1
 #+date: <2024-08-17 08:57>
 #+filetags: blogs links
-#+ATTR_HTML: :border 2 :rules all :frame border
 
 ** General Findings
 - Pure gold from the 90s: https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation

@@ -1,7 +1,6 @@
 #+title: Monogatari - Text Editor in Python
 #+date: <2024-08-17 08:57>
 #+filetags: projects python
-#+ATTR_HTML: :border 2 :rules all :frame border
 
 Monogatari is a text editor built with Python using the Tkinter GUI library.
 https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/shinobu.gif

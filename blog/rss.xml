@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title><![CDATA[0xhenrique]]></title>
-<description><![CDATA[0xhenrique]]></description>
+<title>0xhenrique</title>
 <link>https://blog.unsubstantiate.com/</link>
-<lastBuildDate>Fri, 05 Dec 2025 18:45:28 +0000</lastBuildDate>
+<description>We conjure the spirits of the computer with our spells.</description>
+<language>en</language>
+<atom:link href="https://blog.unsubstantiate.com/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Fri, 05 Dec 2025 18:21:00 +0000</lastBuildDate>
 <item>
-  <title><![CDATA[Global Install NPM Packages on GNU Guix]]></title>
-  <description><![CDATA[
-<p>
+<title>Global Install NPM Packages on GNU Guix</title>
+<link>https://blog.unsubstantiate.com/posts/2025-12-05-global-install-npm-packages-on-gnu-guix.html</link>
+<guid>https://blog.unsubstantiate.com/posts/2025-12-05-global-install-npm-packages-on-gnu-guix.html</guid>
+<pubDate>Fri, 05 Dec 2025 18:21:00 +0000</pubDate>
+<category>web</category>
+<category>guix</category>
+<description><![CDATA[<p>
 This post is not exactly a tutorial, but rather a record for myself. I've already needed to configure npm on Guix a few times and, inevitably, I ended up forgetting the steps when I installed the system again. To avoid wasting time in the future, I leave here the procedure that always solves the problem for me.
 </p>
 
@@ -17,7 +23,7 @@ When trying to install packages globally with npm, the error is usually this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nil">home@user ~/workspace/dump$ npm i --global @volar/typescript
+<pre class="src src-nil"><code>home@user ~/workspace/dump$ npm i --global @volar/typescript
 npm error code ENOENT
 npm error syscall mkdir
 npm error path /gnu/store/7wn5cq17bjndjxqpzlp6icyyyfxz36bf-node-22.14.0/lib/node_modules/@volar
@@ -25,33 +31,33 @@ npm error errno -2
 npm error enoent ENOENT: no such file or directory, mkdir '/gnu/store/...'
 npm error enoent This is related to npm not being able to find a file.
 npm error A complete log of this run can be found in: /home/user/.npm/_logs/2025-12-05T18_11_26_115Z-debug-0.log
-</pre>
+</code></pre>
 </div>
 
 <p>
 The problem happens because Guix, like NixOS, keeps the /gnu/store directory immutable. npm tries to write there and fails. The practical solution is to redirect global packages to a directory in $HOME.
 </p>
-<div id="outline-container-org2ca5ea0" class="outline-2">
-<h2 id="org2ca5ea0">Step by step</h2>
-<div class="outline-text-2" id="text-org2ca5ea0">
+<div id="outline-container-org4102996" class="outline-2">
+<h2 id="org4102996">Step by step</h2>
+<div class="outline-text-2" id="text-org4102996">
 <div class="org-src-container">
-<pre class="src src-nil"># Create a directory for global packages:
+<pre class="src src-nil"><code># Create a directory for global packages:
 mkdir ~/.npm-global
-
+  
 # Configure npm prefix:
 npm config set prefix '~/.npm-global'
-
+  
 # Add the new path to PATH:
 export PATH="$HOME/.npm-global/bin:$PATH"
-
+  
 # Confirm that the configuration has been applied:
 npm config get prefix
 /home/user/.npm-global
-
+  
 # Install the desired package:
 npm install -g @volar/typescript
 added 5 packages in 1s
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -59,19 +65,19 @@ There are other ways around this limitation, but working with npm (and other pac
 </p>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-web.html">web</a> <a href="https://blog.unsubstantiate.com/tag-guix.html">guix</a> </div>]]></description>
-  <category><![CDATA[web]]></category>
-  <category><![CDATA[guix]]></category>
-  <link>https://blog.unsubstantiate.com/2025-12-05-global-install-npm-packages-on-gnu-guix.html</link>
-  <guid>https://blog.unsubstantiate.com/2025-12-05-global-install-npm-packages-on-gnu-guix.html</guid>
-  <pubDate>Fri, 05 Dec 2025 18:21:00 +0000</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Managing Bookmarks in Emacs: Why I Built ESB]]></title>
-  <description><![CDATA[
-<div id="outline-container-org86a9c6b" class="outline-2">
-<h2 id="org86a9c6b">The Problem with Browser Bookmarks</h2>
-<div class="outline-text-2" id="text-org86a9c6b">
+<title>Managing Bookmarks in Emacs: Why I Built ESB</title>
+<link>https://blog.unsubstantiate.com/posts/why-i-build-esb.html</link>
+<guid>https://blog.unsubstantiate.com/posts/why-i-build-esb.html</guid>
+<pubDate>Fri, 30 May 2025 08:57:00 +0100</pubDate>
+<category>emacs</category>
+<category>esb</category>
+<category>projects</category>
+<description><![CDATA[<div id="outline-container-org092ed45" class="outline-2">
+<h2 id="org092ed45">The Problem with Browser Bookmarks</h2>
+<div class="outline-text-2" id="text-org092ed45">
 <p>
 If you are reading this, maybe you spend most of your day inside Emacs. You probably already use it for emails, RSS, file stuff, even browsing web pages. But then, why bookmarks are still stuck inside Firefox or Chrome?
 </p>
@@ -85,9 +91,9 @@ But for us who like to own our data and keep things inside Emacs, I think there 
 </p>
 </div>
 </div>
-<div id="outline-container-orge863b95" class="outline-2">
-<h2 id="orge863b95">Enter ESB: Emacs Simple Bookmark</h2>
-<div class="outline-text-2" id="text-orge863b95">
+<div id="outline-container-org8b1caea" class="outline-2">
+<h2 id="org8b1caea">Enter ESB: Emacs Simple Bookmark</h2>
+<div class="outline-text-2" id="text-org8b1caea">
 <p>
 So I made ESB. It's a small and simple bookmark manager that works inside Emacs. It also encrypts bookmarks, and you can sync them in any way you want.
 </p>
@@ -96,21 +102,21 @@ So I made ESB. It's a small and simple bookmark manager that works inside Emacs.
 Idea is very basic: bookmarks are your data, so they should stay in your system, not in someone else’s cloud. Want to sync with GitHub? Go ahead. Self-hosted GitLab? Sure. Your own server? Even better.
 </p>
 </div>
-<div id="outline-container-orgbcda676" class="outline-3">
-<h3 id="orgbcda676">Technical Implementation</h3>
-<div class="outline-text-3" id="text-orgbcda676">
+<div id="outline-container-orgf52492e" class="outline-3">
+<h3 id="orgf52492e">Technical Implementation</h3>
+<div class="outline-text-3" id="text-orgf52492e">
 <p>
 Bookmarks are saved in JSON file. Each one has URL, maybe description, and some tags. The cool part is the storage backend. By default it uses GPG to encrypt before saving:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-elisp">(defcustom esb-storage-backend 'gpg
+<pre class="src src-elisp"><code>(defcustom esb-storage-backend 'gpg
   "Storage backend for bookmarks."
   :type '(choice (const :tag "GPG encrypted" gpg)
                  (const :tag "Plain text" plain)
                  (function :tag "Custom backend"))
   :group 'esb)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -123,9 +129,9 @@ You can use prefix args to filter by tag. This helps a lot when you have many bo
 </div>
 </div>
 </div>
-<div id="outline-container-org35c1d7f" class="outline-2">
-<h2 id="org35c1d7f">Why This Approach Makes Sense For Me</h2>
-<div class="outline-text-2" id="text-org35c1d7f">
+<div id="outline-container-orgfc59f3e" class="outline-2">
+<h2 id="orgfc59f3e">Why This Approach Makes Sense For Me</h2>
+<div class="outline-text-2" id="text-orgfc59f3e">
 <p>
 The nice thing about keeping bookmarks in Emacs is not only workflow. It’s also about owning your stuff and making it flexible. You can grep them, version control them, backup with dotfiles, or write scripts to do whatever you want.
 </p>
@@ -139,9 +145,9 @@ And if you sync with Git, you get history. Deleted bookmarks by mistake? <code>g
 </p>
 </div>
 </div>
-<div id="outline-container-orge49549e" class="outline-2">
-<h2 id="orge49549e">The Limitations</h2>
-<div class="outline-text-2" id="text-orge49549e">
+<div id="outline-container-orgd2991df" class="outline-2">
+<h2 id="orgd2991df">The Limitations</h2>
+<div class="outline-text-2" id="text-orgd2991df">
 <p>
 But, let’s be honest. This setup is not for everyone. You need to set up GPG, Git repo, and remember to commit. If you just want bookmarks to work and don’t want to think too much, the browser way is easier.
 </p>
@@ -155,9 +161,9 @@ GPG can also be tricky, especially when you use many computers with different co
 </p>
 </div>
 </div>
-<div id="outline-container-orgfe99883" class="outline-2">
-<h2 id="orgfe99883">Should You Use It?</h2>
-<div class="outline-text-2" id="text-orgfe99883">
+<div id="outline-container-org0dcfb2b" class="outline-2">
+<h2 id="org0dcfb2b">Should You Use It?</h2>
+<div class="outline-text-2" id="text-org0dcfb2b">
 <p>
 If you live inside Emacs and care more about control than convenience, I think ESB is good for you. If you keep dotfiles in Git, run your own stuff, and like tools that play nice together, maybe try it.
 </p>
@@ -175,30 +181,28 @@ GitHub link: <a href="https://github.com/0xhenrique/esb">https://github.com/0xhe
 </p>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-emacs.html">emacs</a> <a href="https://blog.unsubstantiate.com/tag-esb.html">esb</a> <a href="https://blog.unsubstantiate.com/tag-projects.html">projects</a> </div>]]></description>
-  <category><![CDATA[emacs]]></category>
-  <category><![CDATA[esb]]></category>
-  <category><![CDATA[projects]]></category>
-  <link>https://blog.unsubstantiate.com/why-i-build-esb.html</link>
-  <guid>https://blog.unsubstantiate.com/why-i-build-esb.html</guid>
-  <pubDate>Fri, 30 May 2025 08:57:00 +0100</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Pluto Review]]></title>
-  <description><![CDATA[
-<div id="outline-container-org607b163" class="outline-2">
-<h2 id="org607b163">Summary</h2>
-<div class="outline-text-2" id="text-org607b163">
+<title>Pluto Review</title>
+<link>https://blog.unsubstantiate.com/posts/pluto-review.html</link>
+<guid>https://blog.unsubstantiate.com/posts/pluto-review.html</guid>
+<pubDate>Wed, 12 Feb 2025 06:17:00 +0000</pubDate>
+<category>anime</category>
+<category>review</category>
+<description><![CDATA[<div id="outline-container-orgff58e5d" class="outline-2">
+<h2 id="orgff58e5d">Summary</h2>
+<div class="outline-text-2" id="text-orgff58e5d">
 <p>
 I would dare to say that Pluto is an anime carried almost entirely by its direction and art, while its story leaves something to be desired in many respects. I had difficulties with the way the author approached the problems inherent in the type of narrative he chose. In this review, I won't go into the technical aspects of animation and direction since I don't have enough knowledge to evaluate them. My focus will be on the writing and storytelling.
 </p>
 </div>
 </div>
-<div id="outline-container-org81c8436" class="outline-2">
-<h2 id="org81c8436">The premise</h2>
-<div class="outline-text-2" id="text-org81c8436">
+<div id="outline-container-org1eac68e" class="outline-2">
+<h2 id="org1eac68e">The premise</h2>
+<div class="outline-text-2" id="text-org1eac68e">
 
-<figure id="org8bcf5bd">
+<figure id="org74743bc">
 <img src="https://i.imgur.com/oEU9QPZ.jpeg" alt="oEU9QPZ.jpeg">
 
 </figure>
@@ -216,11 +220,11 @@ I believe that the two biggest flaws in the narrative are exactly these: the att
 </p>
 </div>
 </div>
-<div id="outline-container-orgd569c81" class="outline-2">
-<h2 id="orgd569c81">Robots are not slaves</h2>
-<div class="outline-text-2" id="text-orgd569c81">
+<div id="outline-container-orgd61193f" class="outline-2">
+<h2 id="orgd61193f">Robots are not slaves</h2>
+<div class="outline-text-2" id="text-orgd61193f">
 
-<figure id="org2901ed8">
+<figure id="orgfe86c7c">
 <img src="https://i.imgur.com/qV2kSo3.jpeg" alt="qV2kSo3.jpeg">
 
 </figure>
@@ -234,11 +238,11 @@ However, there is a fundamental difference between the two cases: human emotions
 </p>
 </div>
 </div>
-<div id="outline-container-orge64d61d" class="outline-2">
-<h2 id="orge64d61d">Do robots have empathy?</h2>
-<div class="outline-text-2" id="text-orge64d61d">
+<div id="outline-container-orge8f701d" class="outline-2">
+<h2 id="orge8f701d">Do robots have empathy?</h2>
+<div class="outline-text-2" id="text-orge8f701d">
 
-<figure id="org7047fc0">
+<figure id="orga2682b9">
 <img src="https://i.imgur.com/h64nW5I.jpeg" alt="h64nW5I.jpeg">
 
 </figure>
@@ -252,11 +256,11 @@ This scene completely breaks the idea that robots can really feel like humans do
 </p>
 </div>
 </div>
-<div id="outline-container-org40d486b" class="outline-2">
-<h2 id="org40d486b">The Best Part</h2>
-<div class="outline-text-2" id="text-org40d486b">
+<div id="outline-container-orgca5bceb" class="outline-2">
+<h2 id="orgca5bceb">The Best Part</h2>
+<div class="outline-text-2" id="text-orgca5bceb">
 
-<figure id="orgb989c3b">
+<figure id="orgc2fd1b8">
 <img src="https://i.imgur.com/FAFafwr.jpeg" alt="FAFafwr.jpeg">
 
 </figure>
@@ -266,11 +270,11 @@ For me, the highlight of Pluto remains the first episode. The story of Sir Dunca
 </p>
 </div>
 </div>
-<div id="outline-container-orgc31f7ab" class="outline-2">
-<h2 id="orgc31f7ab">Conclusion</h2>
-<div class="outline-text-2" id="text-orgc31f7ab">
+<div id="outline-container-orgad8bd3c" class="outline-2">
+<h2 id="orgad8bd3c">Conclusion</h2>
+<div class="outline-text-2" id="text-orgad8bd3c">
 
-<figure id="org8bca91b">
+<figure id="orga564906">
 <img src="https://i.imgur.com/lTmfFfr.jpeg" alt="lTmfFfr.jpeg">
 
 </figure>
@@ -284,11 +288,11 @@ I also missed a more memorable soundtrack. There were several moments in the ani
 </p>
 </div>
 </div>
-<div id="outline-container-org5d4da71" class="outline-2">
-<h2 id="org5d4da71">Final considerations</h2>
-<div class="outline-text-2" id="text-org5d4da71">
+<div id="outline-container-orgaa800f7" class="outline-2">
+<h2 id="orgaa800f7">Final considerations</h2>
+<div class="outline-text-2" id="text-orgaa800f7">
 
-<figure id="orgd661418">
+<figure id="org5c0deb5">
 <img src="https://i.imgur.com/Gjtwhpn.jpeg" alt="Gjtwhpn.jpeg">
 
 </figure>
@@ -302,24 +306,24 @@ In the end, Pluto raises interesting questions, but fails to answer them reasona
 </p>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-anime.html">anime</a> <a href="https://blog.unsubstantiate.com/tag-review.html">review</a> </div>]]></description>
-  <category><![CDATA[anime]]></category>
-  <category><![CDATA[review]]></category>
-  <link>https://blog.unsubstantiate.com/pluto-review.html</link>
-  <guid>https://blog.unsubstantiate.com/pluto-review.html</guid>
-  <pubDate>Wed, 12 Feb 2025 06:17:00 +0000</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Why I Chose Guix Over Nix]]></title>
-  <description><![CDATA[
-<p>
+<title>Why I Chose Guix Over Nix</title>
+<link>https://blog.unsubstantiate.com/posts/why-i-chose-guix-over-nix.html</link>
+<guid>https://blog.unsubstantiate.com/posts/why-i-chose-guix-over-nix.html</guid>
+<pubDate>Mon, 23 Sep 2024 07:01:00 +0100</pubDate>
+<category>guix</category>
+<category>nix</category>
+<category>operating-systems</category>
+<description><![CDATA[<p>
 I've been using NixOS for quite some time, but somehow I ended up with Guix. In this article I will try to write about the reasons why I don't use Nix anymore.
 </p>
-<div id="outline-container-org58d397b" class="outline-2">
-<h2 id="org58d397b">The Emacs &gt; Elisp &gt; SICP &gt; Scheme pipeline</h2>
-<div class="outline-text-2" id="text-org58d397b">
+<div id="outline-container-orge323ea4" class="outline-2">
+<h2 id="orge323ea4">The Emacs &gt; Elisp &gt; SICP &gt; Scheme pipeline</h2>
+<div class="outline-text-2" id="text-orge323ea4">
 
-<figure id="org288b134">
+<figure id="org05662bd">
 <img src="https://i.imgur.com/ouSS2fe.png" alt="ouSS2fe.png">
 
 </figure>
@@ -339,9 +343,9 @@ That was when I finally decided to read the SICP and, consequently, learn Scheme
 </p>
 </div>
 </div>
-<div id="outline-container-org2182493" class="outline-2">
-<h2 id="org2182493">The Nix Language is not easy to write</h2>
-<div class="outline-text-2" id="text-org2182493">
+<div id="outline-container-org558f94b" class="outline-2">
+<h2 id="org558f94b">The Nix Language is not easy to write</h2>
+<div class="outline-text-2" id="text-org558f94b">
 <p>
 And that alone is huge win for Guix. Configuring Nix packages was a pain in the ass. Not because you need to set everything up from scratch (that's not even a problem), but because the language is confusing as hell and the documentation doesn't help. It's not a secret, everywhere you go on the internet you will find people complaining about how the Nix language is hard to grasp, but no because it is complex, just because it lacks proper documentation. You can't be sure to find what you're looking for. All the information is fragmented on the internet, there is not a place where you can just find what you're looking for.
 At the end of the day you spend more time guessing "where the information is" rather "how to do X".
@@ -349,7 +353,7 @@ For instance, here's a comparison between the figlet package ported to Nix and t
 </p>
 
 
-<figure id="orgbb173f6">
+<figure id="org5efdf73">
 <img src="https://i.imgur.com/9epJ4qs.png" alt="9epJ4qs.png">
 
 </figure>
@@ -364,11 +368,11 @@ Guix solves that. It's not like you need to learn a complex language to start wi
 </p>
 </div>
 </div>
-<div id="outline-container-orgc15e9fc" class="outline-2">
-<h2 id="orgc15e9fc">The LISP way of life</h2>
-<div class="outline-text-2" id="text-orgc15e9fc">
+<div id="outline-container-org584f8ac" class="outline-2">
+<h2 id="org584f8ac">The LISP way of life</h2>
+<div class="outline-text-2" id="text-org584f8ac">
 
-<figure id="org59b48ec">
+<figure id="org064e67f">
 <img src="https://imgs.xkcd.com/comics/lisp_cycles.png" alt="lisp_cycles.png">
 
 </figure>
@@ -390,9 +394,9 @@ To be honest I don't see a point in learning such a complex language as Nix just
 </p>
 </div>
 </div>
-<div id="outline-container-orgea72236" class="outline-2">
-<h2 id="orgea72236">Guix is Free (as in Freedom)</h2>
-<div class="outline-text-2" id="text-orgea72236">
+<div id="outline-container-org844212b" class="outline-2">
+<h2 id="org844212b">Guix is Free (as in Freedom)</h2>
+<div class="outline-text-2" id="text-org844212b">
 <p>
 Guix places more emphasis on software freedom and adheres to the FSF standards for ethical distros.
 </p>
@@ -402,24 +406,23 @@ Yes, I do use some proprietary software, but that's something I want to change. 
 </p>
 
 
-<figure id="org8e7ad33">
+<figure id="org949f2d8">
 <img src="https://preview.redd.it/7ozal346p6kz.png?auto=webp&amp;s=f1058e3a298c411182de3a9bd788f65cec5d1bc1" alt="7ozal346p6kz.png?auto=webp&amp;s=f1058e3a298c411182de3a9bd788f65cec5d1bc1">
 
 </figure>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-guix.html">guix</a> <a href="https://blog.unsubstantiate.com/tag-nix.html">nix</a> <a href="https://blog.unsubstantiate.com/tag-operating-systems.html">operating-systems</a> </div>]]></description>
-  <category><![CDATA[guix]]></category>
-  <category><![CDATA[nix]]></category>
-  <category><![CDATA[operating-systems]]></category>
-  <link>https://blog.unsubstantiate.com/why-i-chose-guix-over-nix.html</link>
-  <guid>https://blog.unsubstantiate.com/why-i-chose-guix-over-nix.html</guid>
-  <pubDate>Mon, 23 Sep 2024 07:01:00 +0100</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Guix Wallpapers]]></title>
-  <description><![CDATA[
-<p>
+<title>Guix Wallpapers</title>
+<link>https://blog.unsubstantiate.com/posts/guix-wallpapers.html</link>
+<guid>https://blog.unsubstantiate.com/posts/guix-wallpapers.html</guid>
+<pubDate>Fri, 20 Sep 2024 15:01:00 +0100</pubDate>
+<category>guix</category>
+<category>wallpaper</category>
+<category>ricing</category>
+<description><![CDATA[<p>
 I've been using Guix for quite some time now. It's been a great experience so far.
 Here are some wallpapers I've been collecting for my Guix desktop.
 </p>
@@ -436,109 +439,123 @@ Here are some wallpapers I've been collecting for my Guix desktop.
 <img src="https://i.imgur.com/UyKmkHr.png" alt="UyKmkHr.png">
 <img src="https://i.imgur.com/yXVVoH8.png" alt="yXVVoH8.png">
 </p>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-guix.html">guix</a> <a href="https://blog.unsubstantiate.com/tag-wallpaper.html">wallpaper</a> <a href="https://blog.unsubstantiate.com/tag-ricing.html">ricing</a> </div>]]></description>
-  <category><![CDATA[guix]]></category>
-  <category><![CDATA[wallpaper]]></category>
-  <category><![CDATA[ricing]]></category>
-  <link>https://blog.unsubstantiate.com/guix-wallpapers.html</link>
-  <guid>https://blog.unsubstantiate.com/guix-wallpapers.html</guid>
-  <pubDate>Fri, 20 Sep 2024 15:01:00 +0100</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Monogatari - Text Editor in Python]]></title>
-  <description><![CDATA[
-<p>
-Monogatari is a text editor built with Python using the Tkinter GUI library.
-<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/shinobu.gif" alt="shinobu.gif">
-</p>
-<div id="outline-container-orgb3e51d4" class="outline-2">
-<h2 id="orgb3e51d4">Installation and usage</h2>
-<div class="outline-text-2" id="text-orgb3e51d4">
-<p>
-Assuming you already have Python installed in your machine:
-</p>
-<div class="org-src-container">
-<pre class="src src-bash">$ git clone git@github.com:all123all/monogatari.git
-$ cd monogatari
-$ python monogatari.py
-</pre>
-</div>
-
-<p>
-If you're using Linux you probably will need to install tk manually:
+<title>Nazare Beach</title>
+<link>https://blog.unsubstantiate.com/posts/Nazare-Beach.html</link>
+<guid>https://blog.unsubstantiate.com/posts/Nazare-Beach.html</guid>
+<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+<category>travel</category>
+<category>photography</category>
+<category>portugal</category>
+<description><![CDATA[<p>
+I visited Nazaré Beach last year (2023). Such a lovely place.
+Shame on me for not taking my camera with me that day. I'm not a fan of smartphone cameras to be honest. Still, I couldn't let the opportunity pass. Here are some photos I took that day.
 </p>
 
-<div class="org-src-container">
-<pre class="src src-bash">//Arch based distros
-$ sudo pacman -S tk
-//For Ubuntu based
-$ sudo apt-get install tk
-</pre>
-</div>
-</div>
-</div>
-<div id="outline-container-orga2c7fc8" class="outline-2">
-<h2 id="orga2c7fc8">Goals</h2>
-<div class="outline-text-2" id="text-orga2c7fc8">
-<ul class="org-ul">
-<li>Basic text editor functionalities (create file, open file, exit etc.)</li>
-<li>Black background and a colorpicker option to choose another color</li>
-<li class="off"><code>[&#xa0;]</code> Test routine for the basic functionalities</li>
-<li class="off"><code>[&#xa0;]</code> Release a package</li>
-<li class="off"><code>[&#xa0;]</code> The close function is being called even when the file isn't modified</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-orgc2fc1dd" class="outline-2">
-<h2 id="orgc2fc1dd">Contribute to MONOGATARI - Text Editor</h2>
-<div class="outline-text-2" id="text-orgc2fc1dd">
-<ul class="org-ul">
-<li>Click the fork button on top right</li>
-<li>Git clone your fork</li>
-<li>Connect with my repo:</li>
-</ul>
-<div class="org-src-container">
-<pre class="src src-bash">$ git remote add all123all git://github.com/all123all/monogatari
-$ git remote -v
-</pre>
-</div>
 
-<p>
-You are now ready to start to code! Just do as always:
-</p>
-<div class="org-src-container">
-<pre class="src src-bash">$ git add .
-$ git commit -m "fix: something that was fixed"
-$ git push
-</pre>
-</div>
-
-<p>
-Then you can create a pull request right here on Github. Just go to the Pull Requests tab and select `New pull request` button to do so.
-</p>
-</div>
-</div>
-<div id="outline-container-orgec2302c" class="outline-2">
-<h2 id="orgec2302c">Screenshots</h2>
-<div class="outline-text-2" id="text-orgec2302c">
-
-<figure id="orgb474faf">
-<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/print.png" alt="print.png">
+<figure id="org9702198">
+<img src="https://i.imgur.com/ATjnpyl.jpeg" alt="ATjnpyl.jpeg">
 
 </figure>
-</div>
-</div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-projects.html">projects</a> <a href="https://blog.unsubstantiate.com/tag-python.html">python</a> </div>]]></description>
-  <category><![CDATA[projects]]></category>
-  <category><![CDATA[python]]></category>
-  <link>https://blog.unsubstantiate.com/monogatari.html</link>
-  <guid>https://blog.unsubstantiate.com/monogatari.html</guid>
-  <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+
+<p>
+According to Wikipedia, Nazaré is one of the most traditional Portuguese fishing villages, having the most popular bathing beach on the Portuguese west coast, where you can still find, on the sand, some women dressed in the traditional costume of seven skirts, taking care of the fish that dries in the sun, lined up on stakes.
+</p>
+
+
+<figure id="orgceb65bc">
+<img src="https://i.imgur.com/GwZIh3p.jpeg" alt="GwZIh3p.jpeg">
+
+</figure>
+
+<p>
+I plan to go back there in the winter, but this time I will remember to take my camera with me. I have an 18-55 and a 200mm, but I believe I will get better photos with the 200mm, especially in the higher parts. Not to mention that I will be able to aim further without losing sharpness.
+</p>
+
+<p>
+<img src="https://i.imgur.com/hxY0rcS.jpeg" alt="hxY0rcS.jpeg">
+<img src="https://i.imgur.com/8uRNHtF.jpeg" alt="8uRNHtF.jpeg">
+</p>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Lum - Linux Ubiquitous Marker]]></title>
-  <description><![CDATA[
+<title>Internet Lurk Compilation #1</title>
+<link>https://blog.unsubstantiate.com/posts/internet-lurk-compilation.html</link>
+<guid>https://blog.unsubstantiate.com/posts/internet-lurk-compilation.html</guid>
+<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+<category>blogs</category>
+<category>links</category>
+<description><![CDATA[<div id="outline-container-org163a3e2" class="outline-2">
+<h2 id="org163a3e2">General Findings</h2>
+<div class="outline-text-2" id="text-org163a3e2">
+<ul class="org-ul">
+<li>Pure gold from the 90s: <a href="https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation">https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation</a></li>
+<li>Symbolics Internet Museum: <a href="https://symbolics.com/museum/">https://symbolics.com/museum/</a></li>
+<li>What is the relationship between Apple and Serial Experiments Lain? <a href="https://www.cjas.org/~leng/apple-lain.htm">https://www.cjas.org/~leng/apple-lain.htm</a></li>
+<li>The Cornell Anime Club: <a href="https://www.cjas.org/">https://www.cjas.org/</a></li>
+<li>Appearances of MIT in Anime: <a href="https://anime.mit.edu/resources/mit_in_anime">https://anime.mit.edu/resources/mit_in_anime</a></li>
+<li>How Emacs got into Tron: Legacy: <a href="https://boingboing.net/2011/04/06/how-emacs-got-into-t.html">https://boingboing.net/2011/04/06/how-emacs-got-into-t.html</a></li>
+<li>The Jargon File: <a href="http://www.catb.org/jargon/">http://www.catb.org/jargon/</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1cee016" class="outline-2">
+<h2 id="org1cee016">Neocities</h2>
+<div class="outline-text-2" id="text-org1cee016">
+<ul class="org-ul">
+<li>Lainzine (Lain Magazine): <a href="https://lainzine.org/">https://lainzine.org/</a></li>
+<li>About Software Privacy and other topics: <a href="https://digdeeper.neocities.org/">https://digdeeper.neocities.org/</a></li>
+<li>Reminds of Fauux: <a href="https://blackwings.neocities.org/">https://blackwings.neocities.org/</a></li>
+<li>Fauux: <a href="https://fauux.neocities.org/">https://fauux.neocities.org/</a></li>
+<li>Tatsumoto's guide to Nihongo: <a href="https://tatsumoto.neocities.org/">https://tatsumoto.neocities.org/</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5436c3b" class="outline-2">
+<h2 id="org5436c3b">Internet Archive Findings</h2>
+<div class="outline-text-2" id="text-org5436c3b">
+<ul class="org-ul">
+<li>Oh! PC (Jul 01 1990) [Content in Japanese]: <a href="https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up">https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up</a></li>
+<li>Comptiq Manazine [Content in Japanese]: <a href="https://archive.org/search?query=comptiq">https://archive.org/search?query=comptiq</a></li>
+<li>The Symbol of the Knights of Eastern Calculus: <a href="https://web.archive.org/web/20200121124624/http://www.cjas.org/~leng/knights.htm">https://web.archive.org/web/20200121124624/http://www.cjas.org/~leng/knights.htm</a></li>
+<li>MSX Magazine (1985-02) [Content in Japanese]: <a href="https://archive.org/details/msx-magazine-1985-02-ascii-jp/mode/2up">https://archive.org/details/msx-magazine-1985-02-ascii-jp/mode/2up</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0b16d48" class="outline-2">
+<h2 id="org0b16d48">Websites I visit from time to time</h2>
+<div class="outline-text-2" id="text-org0b16d48">
+<ul class="org-ul">
+<li>A <code>~modern~</code> Javascript approach to SICP: <a href="https://sicp.sourceacademy.org/">https://sicp.sourceacademy.org/</a></li>
+<li>A blog by Sam Greydanus: <a href="https://greydanus.github.io/">https://greydanus.github.io/</a></li>
+<li>Xah Lee (he's also one of the minds behind ergoemacs and xah-fly-keys): <a href="https://xahlee.info/">https://xahlee.info/</a></li>
+<li>Sasha Chua blog: <a href="https://sachachua.com/blog/">https://sachachua.com/blog/</a></li>
+<li>Lunduke Journal: <a href="https://lunduke.substack.com/">https://lunduke.substack.com/</a></li>
+</ul>
+
 <p>
+<b><b>If you find a broken link or a website that shares things that are clearly illegal, please let me know by email so I can remove it: &lt;hm2030master@proton.me&gt;</b></b>.
+</p>
+
+<p>
+<b><b>Also, if you don't want me to list your website here, feel free to also contact me via email so I can remove it.</b></b>
+</p>
+</div>
+</div>
+]]></description>
+</item>
+<item>
+<title>Lum - Linux Ubiquitous Marker</title>
+<link>https://blog.unsubstantiate.com/posts/lum.html</link>
+<guid>https://blog.unsubstantiate.com/posts/lum.html</guid>
+<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+<category>projects</category>
+<category>programming</category>
+<category>clojure</category>
+<category>lum</category>
+<description><![CDATA[<p>
 Link: <a href="https://github.com/0xhenrique/lum">https://github.com/0xhenrique/lum</a>
 </p>
 
@@ -560,26 +577,26 @@ I don't think parsing 12 thousand objects in JSON is efficient, but it's somethi
 But at least it helped me get better grasp of a Lisp language. I still intend to revisit this project sometime in the future, maybe even restructure it from scratch to fix the mistakes I made.
 For now, I don't think it can replace browser bookmarks, but it's something I'll focus on more in my next iteration with Lum.
 </p>
-<div id="outline-container-orgdba89fb" class="outline-2">
-<h2 id="orgdba89fb">Running Lum</h2>
-<div class="outline-text-2" id="text-orgdba89fb">
+<div id="outline-container-org5190686" class="outline-2">
+<h2 id="org5190686">Running Lum</h2>
+<div class="outline-text-2" id="text-org5190686">
 <p>
 Although it is not really necessary to run this program, having fzf and xclip would be great if you want to integrate with other programs. A pretty useful command to fetch your bookmarks would be:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">$ lum -l | fzf | xclip -selection clipboard
-</pre>
+<pre class="src src-bash"><code>$ lum -l | fzf | xclip -selection clipboard
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgc9b6ab1" class="outline-2">
-<h2 id="orgc9b6ab1">Integration with Emacs</h2>
-<div class="outline-text-2" id="text-orgc9b6ab1">
+<div id="outline-container-orgaeafadb" class="outline-2">
+<h2 id="orgaeafadb">Integration with Emacs</h2>
+<div class="outline-text-2" id="text-orgaeafadb">
 <p>
 While I'm not deploying binary packages to Lum, I can check my bookmarks through Emacs with a very simple function:
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">(defun pache/my-consult-bookmark ()
+<pre class="src src-emacs-lisp"><code>(defun pache/my-consult-bookmark ()
   "Select a bookmark using `completing-read` and copy it to the clipboard."
   (interactive)
   (let* ((candidates (split-string (shell-command-to-string "java -jar ~/path/to/lum-1.0.0-SNAPSHOT-standalone.jar -l") "\n" t))
@@ -588,202 +605,101 @@ While I'm not deploying binary packages to Lum, I can check my bookmarks through
       (kill-new selection)
       (message "Copied to clipboard: %s" selection))))
 (global-set-key (kbd "C-c b") 'pache/my-consult-bookmark)
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-projects.html">projects</a> <a href="https://blog.unsubstantiate.com/tag-programming.html">programming</a> <a href="https://blog.unsubstantiate.com/tag-clojure.html">clojure</a> <a href="https://blog.unsubstantiate.com/tag-lum.html">lum</a> </div>]]></description>
-  <category><![CDATA[projects]]></category>
-  <category><![CDATA[programming]]></category>
-  <category><![CDATA[clojure]]></category>
-  <category><![CDATA[lum]]></category>
-  <link>https://blog.unsubstantiate.com/lum.html</link>
-  <guid>https://blog.unsubstantiate.com/lum.html</guid>
-  <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+]]></description>
 </item>
 <item>
-  <title><![CDATA[Internet Lurk Compilation #1]]></title>
-  <description><![CDATA[
-<div id="outline-container-orge1f12a7" class="outline-2">
-<h2 id="orge1f12a7">General Findings</h2>
-<div class="outline-text-2" id="text-orge1f12a7">
-<ul class="org-ul">
-<li>Pure gold from the 90s: <a href="https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation">https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation</a></li>
-<li>Symbolics Internet Museum: <a href="https://symbolics.com/museum/">https://symbolics.com/museum/</a></li>
-<li>What is the relationship between Apple and Serial Experiments Lain? <a href="https://www.cjas.org/~leng/apple-lain.htm">https://www.cjas.org/~leng/apple-lain.htm</a></li>
-<li>The Cornell Anime Club: <a href="https://www.cjas.org/">https://www.cjas.org/</a></li>
-<li>Appearances of MIT in Anime: <a href="https://anime.mit.edu/resources/mit_in_anime">https://anime.mit.edu/resources/mit_in_anime</a></li>
-<li>How Emacs got into Tron: Legacy: <a href="https://boingboing.net/2011/04/06/how-emacs-got-into-t.html">https://boingboing.net/2011/04/06/how-emacs-got-into-t.html</a></li>
-<li>The Jargon File: <a href="http://www.catb.org/jargon/">http://www.catb.org/jargon/</a></li>
-</ul>
+<title>Monogatari - Text Editor in Python</title>
+<link>https://blog.unsubstantiate.com/posts/monogatari.html</link>
+<guid>https://blog.unsubstantiate.com/posts/monogatari.html</guid>
+<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+<category>projects</category>
+<category>python</category>
+<description><![CDATA[<p>
+Monogatari is a text editor built with Python using the Tkinter GUI library.
+<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/shinobu.gif" alt="shinobu.gif">
+</p>
+<div id="outline-container-org42f0a4c" class="outline-2">
+<h2 id="org42f0a4c">Installation and usage</h2>
+<div class="outline-text-2" id="text-org42f0a4c">
+<p>
+Assuming you already have Python installed in your machine:
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><code>$ git clone git@github.com:all123all/monogatari.git
+$ cd monogatari
+$ python monogatari.py
+</code></pre>
 </div>
-</div>
-<div id="outline-container-org0aad49e" class="outline-2">
-<h2 id="org0aad49e">Neocities</h2>
-<div class="outline-text-2" id="text-org0aad49e">
-<ul class="org-ul">
-<li>Lainzine (Lain Magazine): <a href="https://lainzine.org/">https://lainzine.org/</a></li>
-<li>About Software Privacy and other topics: <a href="https://digdeeper.neocities.org/">https://digdeeper.neocities.org/</a></li>
-<li>Reminds of Fauux: <a href="https://blackwings.neocities.org/">https://blackwings.neocities.org/</a></li>
-<li>Fauux: <a href="https://fauux.neocities.org/">https://fauux.neocities.org/</a></li>
-<li>Tatsumoto's guide to Nihongo: <a href="https://tatsumoto.neocities.org/">https://tatsumoto.neocities.org/</a></li>
-</ul>
-</div>
-</div>
-<div id="outline-container-org2feaa2e" class="outline-2">
-<h2 id="org2feaa2e">Internet Archive Findings</h2>
-<div class="outline-text-2" id="text-org2feaa2e">
-<ul class="org-ul">
-<li>Oh! PC (Jul 01 1990) [Content in Japanese]: <a href="https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up">https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up</a></li>
-<li>Comptiq Manazine [Content in Japanese]: <a href="https://archive.org/search?query=comptiq">https://archive.org/search?query=comptiq</a></li>
-<li>The Symbol of the Knights of Eastern Calculus: <a href="https://web.archive.org/web/20200121124624/http://www.cjas.org/~leng/knights.htm">https://web.archive.org/web/20200121124624/http://www.cjas.org/~leng/knights.htm</a></li>
-<li>MSX Magazine (1985-02) [Content in Japanese]: <a href="https://archive.org/details/msx-magazine-1985-02-ascii-jp/mode/2up">https://archive.org/details/msx-magazine-1985-02-ascii-jp/mode/2up</a></li>
-</ul>
-</div>
-</div>
-<div id="outline-container-org6fd2e7b" class="outline-2">
-<h2 id="org6fd2e7b">Websites I visit from time to time</h2>
-<div class="outline-text-2" id="text-org6fd2e7b">
-<ul class="org-ul">
-<li>A <code>~modern~</code> Javascript approach to SICP: <a href="https://sicp.sourceacademy.org/">https://sicp.sourceacademy.org/</a></li>
-<li>A blog by Sam Greydanus: <a href="https://greydanus.github.io/">https://greydanus.github.io/</a></li>
-<li>Xah Lee (he's also one of the minds behind ergoemacs and xah-fly-keys): <a href="https://xahlee.info/">https://xahlee.info/</a></li>
-<li>Sasha Chua blog: <a href="https://sachachua.com/blog/">https://sachachua.com/blog/</a></li>
-<li>Lunduke Journal: <a href="https://lunduke.substack.com/">https://lunduke.substack.com/</a></li>
-</ul>
 
 <p>
-<b><b>If you find a broken link or a website that shares things that are clearly illegal, please let me know by email so I can remove it: &lt;hm2030master@proton.me&gt;</b></b>.
+If you're using Linux you probably will need to install tk manually:
 </p>
 
-<p>
-<b><b>Also, if you don't want me to list your website here, feel free to also contact me via email so I can remove it.</b></b>
-</p>
+<div class="org-src-container">
+<pre class="src src-bash"><code>//Arch based distros
+$ sudo pacman -S tk
+//For Ubuntu based
+$ sudo apt-get install tk
+</code></pre>
 </div>
 </div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-blogs.html">blogs</a> <a href="https://blog.unsubstantiate.com/tag-links.html">links</a> </div>]]></description>
-  <category><![CDATA[blogs]]></category>
-  <category><![CDATA[links]]></category>
-  <link>https://blog.unsubstantiate.com/internet-lurk-compilation.html</link>
-  <guid>https://blog.unsubstantiate.com/internet-lurk-compilation.html</guid>
-  <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
-</item>
-<item>
-  <title><![CDATA[About]]></title>
-  <description><![CDATA[
-<div id="outline-container-org0cb804a" class="outline-2">
-<h2 id="org0cb804a">whoami</h2>
-<div class="outline-text-2" id="text-org0cb804a">
-<p>
-Hello there! You can call me Henrique.
-The main purpose of this website is to share some interesting things I find on the world wide web and the projects of mine.
-Some of the stuff I work on <a href="https://github.com/0xhenrique">Github</a>.
-</p>
 </div>
-</div>
-<div id="outline-container-org12dfaea" class="outline-2">
-<h2 id="org12dfaea">My Computers</h2>
-<div class="outline-text-2" id="text-org12dfaea">
-</div>
-<div id="outline-container-org2279fe9" class="outline-3">
-<h3 id="org2279fe9">ThinkPad T480</h3>
-<div class="outline-text-3" id="text-org2279fe9">
+<div id="outline-container-org60e74c8" class="outline-2">
+<h2 id="org60e74c8">Goals</h2>
+<div class="outline-text-2" id="text-org60e74c8">
 <ul class="org-ul">
-<li>OS: GNU Guix</li>
-<li>DE: EXWM/XFCE4</li>
-<li>CPU: Intel i5-8350U (8) @ 3.600GHz</li>
-<li>GPU: 😕</li>
-<li>RAM: 24Gb</li>
+<li>Basic text editor functionalities (create file, open file, exit etc.)</li>
+<li>Black background and a colorpicker option to choose another color</li>
+<li class="off"><code>[&nbsp;]</code> Test routine for the basic functionalities</li>
+<li class="off"><code>[&nbsp;]</code> Release a package</li>
+<li class="off"><code>[&nbsp;]</code> The close function is being called even when the file isn't modified</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge762258" class="outline-3">
-<h3 id="orge762258">Xeon PC</h3>
-<div class="outline-text-3" id="text-orge762258">
+<div id="outline-container-org6b5edab" class="outline-2">
+<h2 id="org6b5edab">Contribute to MONOGATARI - Text Editor</h2>
+<div class="outline-text-2" id="text-org6b5edab">
 <ul class="org-ul">
-<li>OS: GNU Guix</li>
-<li>DE: EXWM/XFCE4</li>
-<li>CPU: Intel Xeon E5-2650 v4 (24) @ 2.900GHz</li>
-<li>GPU: AMD ATI Radeon 540/540X/550/550X / RX 540X/550/550X</li>
-<li>Memory: 32GB</li>
+<li>Click the fork button on top right</li>
+<li>Git clone your fork</li>
+<li>Connect with my repo:</li>
 </ul>
+<div class="org-src-container">
+<pre class="src src-bash"><code>$ git remote add all123all git://github.com/all123all/monogatari
+$ git remote -v
+</code></pre>
 </div>
-</div>
-</div>
-<div id="outline-container-orgb648439" class="outline-2">
-<h2 id="orgb648439">Keyboards</h2>
-<div class="outline-text-2" id="text-orgb648439">
-</div>
-<div id="outline-container-org24e7381" class="outline-3">
-<h3 id="org24e7381">The Charybdis by Bastard Keyboards</h3>
-<div class="outline-text-3" id="text-org24e7381">
-<p>
-<img src="https://i.imgur.com/vqbSpXX.jpeg" alt="vqbSpXX.jpeg">
-Right now I'm using the Charybdis. It simply feels "correct" to type with it.  
-The only <span class="underline">drawback</span> from this keyboard is the price, but I don't think you will find a dactyl for a cheap price.  
-As far as I know, there's no company mass producing that type of keyboard.  
-But at the end I think it's worth it, at least for me it is.
-</p>
-</div>
-</div>
-<div id="outline-container-org3f1e4f1" class="outline-3">
-<h3 id="org3f1e4f1">The Sofle V1 by Mechboards UK</h3>
-<div class="outline-text-3" id="text-org3f1e4f1">
-<p>
-<img src="https://i.imgur.com/O4zYPni.jpeg" alt="O4zYPni.jpeg">
-The other one I have (although don't use very much anymore) is the Sofle V1 that I bought from Mechboards UK.
-It was very nice to type on a <span class="underline">low profile</span> keyboard. It's not so expansive as the Charybdis.
-</p>
-</div>
-</div>
-</div>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-computers.html">computers</a> <a href="https://blog.unsubstantiate.com/tag-emacs.html">emacs</a> <a href="https://blog.unsubstantiate.com/tag-blog.html">blog</a> </div>]]></description>
-  <category><![CDATA[computers]]></category>
-  <category><![CDATA[emacs]]></category>
-  <category><![CDATA[blog]]></category>
-  <link>https://blog.unsubstantiate.com/about.html</link>
-  <guid>https://blog.unsubstantiate.com/about.html</guid>
-  <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
-</item>
-<item>
-  <title><![CDATA[Nazare Beach]]></title>
-  <description><![CDATA[
-<p>
-I visited Nazaré Beach last year (2023). Such a lovely place.
-Shame on me for not taking my camera with me that day. I'm not a fan of smartphone cameras to be honest. Still, I couldn't let the opportunity pass. Here are some photos I took that day.
-</p>
 
+<p>
+You are now ready to start to code! Just do as always:
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><code>$ git add .
+$ git commit -m "fix: something that was fixed"
+$ git push
+</code></pre>
+</div>
 
-<figure id="orgb2358a9">
-<img src="https://i.imgur.com/ATjnpyl.jpeg" alt="ATjnpyl.jpeg">
+<p>
+Then you can create a pull request right here on Github. Just go to the Pull Requests tab and select `New pull request` button to do so.
+</p>
+</div>
+</div>
+<div id="outline-container-org4dcf6f3" class="outline-2">
+<h2 id="org4dcf6f3">Screenshots</h2>
+<div class="outline-text-2" id="text-org4dcf6f3">
+
+<figure id="orga46f212">
+<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/print.png" alt="print.png">
 
 </figure>
-
-<p>
-According to Wikipedia, Nazaré is one of the most traditional Portuguese fishing villages, having the most popular bathing beach on the Portuguese west coast, where you can still find, on the sand, some women dressed in the traditional costume of seven skirts, taking care of the fish that dries in the sun, lined up on stakes.
-</p>
-
-
-<figure id="org04cc88b">
-<img src="https://i.imgur.com/GwZIh3p.jpeg" alt="GwZIh3p.jpeg">
-
-</figure>
-
-<p>
-I plan to go back there in the winter, but this time I will remember to take my camera with me. I have an 18-55 and a 200mm, but I believe I will get better photos with the 200mm, especially in the higher parts. Not to mention that I will be able to aim further without losing sharpness.
-</p>
-
-<p>
-<img src="https://i.imgur.com/hxY0rcS.jpeg" alt="hxY0rcS.jpeg">
-<img src="https://i.imgur.com/8uRNHtF.jpeg" alt="8uRNHtF.jpeg">
-</p>
-<div class="taglist"><a href="https://blog.unsubstantiate.com/tags.html">Tags</a>: <a href="https://blog.unsubstantiate.com/tag-travel.html">travel</a> <a href="https://blog.unsubstantiate.com/tag-photography.html">photography</a> <a href="https://blog.unsubstantiate.com/tag-portugal.html">portugal</a> </div>]]></description>
-  <category><![CDATA[travel]]></category>
-  <category><![CDATA[photography]]></category>
-  <category><![CDATA[portugal]]></category>
-  <link>https://blog.unsubstantiate.com/Nazare-Beach.html</link>
-  <guid>https://blog.unsubstantiate.com/Nazare-Beach.html</guid>
-  <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
+</div>
+</div>
+]]></description>
 </item>
 </channel>
 </rss>

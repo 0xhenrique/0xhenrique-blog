@@ -1,7 +1,6 @@
 #+title: Why I Chose Guix Over Nix
 #+date: <2024-09-23 07:01>
 #+filetags: guix nix operating-systems
-#+ATTR_HTML: :border 2 :rules all :frame border
 
 I've been using NixOS for quite some time, but somehow I ended up with Guix. In this article I will try to write about the reasons why I don't use Nix anymore.
 

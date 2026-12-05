@@ -1,7 +1,6 @@
 #+title: Pluto Review
 #+date: <2025-02-12 06:17>
 #+filetags: anime review
-#+ATTR_HTML: :border 2 :rules all :frame border
 
 ** Summary
 

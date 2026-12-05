@@ -1,7 +1,6 @@
 #+title: Lum - Linux Ubiquitous Marker
 #+date: <2024-08-17 08:57>
 #+filetags: projects programming clojure lum
-#+ATTR_HTML: :border 2 :rules all :frame border
 
 Link: https://github.com/0xhenrique/lum
 
