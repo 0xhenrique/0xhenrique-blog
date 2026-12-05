@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Henrique">
 <title>Global Install NPM Packages on GNU Guix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../favicon.ico">
 <link rel="alternate" type="application/rss+xml" title="0xhenrique" href="../rss.xml">
@@ -46,9 +49,9 @@ npm error A complete log of this run can be found in: /home/user/.npm/_logs/2025
 <p>
 The problem happens because Guix, like NixOS, keeps the /gnu/store directory immutable. npm tries to write there and fails. The practical solution is to redirect global packages to a directory in $HOME.
 </p>
-<div id="outline-container-org4102996" class="outline-2">
-<h2 id="org4102996">Step by step</h2>
-<div class="outline-text-2" id="text-org4102996">
+<div id="outline-container-org170127e" class="outline-2">
+<h2 id="org170127e">Step by step</h2>
+<div class="outline-text-2" id="text-org170127e">
 <div class="org-src-container">
 <pre class="src src-nil"><code># Create a directory for global packages:
 mkdir ~/.npm-global

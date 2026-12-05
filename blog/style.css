@@ -1,17 +1,18 @@
 :root {
-  --bg: #fff; --fg: #000; --dim: #666; --link: #00e; --visited: #551a8b;
+  --bg: #fff; --fg: #000; --dim: #666; --link: #000; --visited: #000;
+  --link-style: italic;
   --border: #888; --code-bg: #f4f4f4;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9;
+    --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9; --link-style: normal;
     --border: #555; --code-bg: #262626;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9;
+  --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9; --link-style: normal;
   --border: #555; --code-bg: #262626;
   color-scheme: dark;
 }
@@ -19,9 +20,9 @@
 body {
   max-width: 45em; margin: 1em auto; padding: 0 .7em;
   background: var(--bg); color: var(--fg);
-  font-family: serif; line-height: 1.5;
+  font-family: "Iosevka Charon", monospace; line-height: 1.5;
 }
-a { color: var(--link); }
+a { color: var(--link); font-style: var(--link-style); }
 a:visited { color: var(--visited); }
 hr { border: 0; border-top: 1px solid var(--border); }
 .dim { color: var(--dim); }
@@ -36,7 +37,7 @@ article h2 { margin-bottom: .2em; }
 article h2 + .dim, h1 + .dim { margin-top: 0; }
 .post-list { padding-left: 1.2em; }
 
-pre, code { font-family: monospace; font-size: .95em; }
+pre, code { font-family: inherit; font-size: .95em; }
 pre {
   background: var(--code-bg); border: 1px solid var(--border);
   padding: .5em .7em; overflow-x: auto; line-height: 1.3;
