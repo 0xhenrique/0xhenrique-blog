@@ -3,11 +3,12 @@
 #+filetags: computers emacs blog
 #+type: page
 
-** whoami
 Nothing too serious happens around here. This blog functions essentially as a vault for memories. Expect topics that are completely unrelated to one another.
 
-I am a programmer. I don’t stick to a rigid tech stack; I enjoy working across different domains. Currently, I work as a programmer for a Scandinavian telecommunications company.
+** whoami
 
-My primary interests are music, computers, and video games. These are likely the subjects I will cover most frequently here.
+I am a programmer. I don’t have a specific tech stack, I enjoy working across different domains. Currently, I'm working as a programmer for a Scandinavian telecommunications company.
+
+My main interests are music, computers, and video games. These are likely the subjects I will cover most frequently here.
 
 Although I’m not active on GitHub, I do occasionally work on [[https://github.com/0xhenrique?tab=repositories][a project or two there]].

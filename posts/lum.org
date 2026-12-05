@@ -1,6 +1,7 @@
 #+title: Lum - Linux Ubiquitous Marker
 #+date: <2024-08-17 08:57>
 #+filetags: projects programming clojure lum
+#+draft: t
 
 Link: https://github.com/0xhenrique/lum
 

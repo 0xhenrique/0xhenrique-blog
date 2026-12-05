@@ -49,9 +49,9 @@ npm error A complete log of this run can be found in: /home/user/.npm/_logs/2025
 <p>
 The problem happens because Guix, like NixOS, keeps the /gnu/store directory immutable. npm tries to write there and fails. The practical solution is to redirect global packages to a directory in $HOME.
 </p>
-<div id="outline-container-org66e8895" class="outline-2">
-<h2 id="org66e8895">Step by step</h2>
-<div class="outline-text-2" id="text-org66e8895">
+<div id="outline-container-org84fbd18" class="outline-2">
+<h2 id="org84fbd18">Step by step</h2>
+<div class="outline-text-2" id="text-org84fbd18">
 <div class="org-src-container">
 <pre class="src src-nil"><code># Create a directory for global packages:
 mkdir ~/.npm-global

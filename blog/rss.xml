@@ -37,9 +37,9 @@ npm error A complete log of this run can be found in: /home/user/.npm/_logs/2025
 <p>
 The problem happens because Guix, like NixOS, keeps the /gnu/store directory immutable. npm tries to write there and fails. The practical solution is to redirect global packages to a directory in $HOME.
 </p>
-<div id="outline-container-org66e8895" class="outline-2">
-<h2 id="org66e8895">Step by step</h2>
-<div class="outline-text-2" id="text-org66e8895">
+<div id="outline-container-org84fbd18" class="outline-2">
+<h2 id="org84fbd18">Step by step</h2>
+<div class="outline-text-2" id="text-org84fbd18">
 <div class="org-src-container">
 <pre class="src src-nil"><code># Create a directory for global packages:
 mkdir ~/.npm-global
@@ -68,247 +68,6 @@ There are other ways around this limitation, but working with npm (and other pac
 ]]></description>
 </item>
 <item>
-<title>Managing Bookmarks in Emacs: Why I Built ESB</title>
-<link>https://blog.unsubstantiate.com/posts/why-i-build-esb.html</link>
-<guid>https://blog.unsubstantiate.com/posts/why-i-build-esb.html</guid>
-<pubDate>Fri, 30 May 2025 08:57:00 +0100</pubDate>
-<category>emacs</category>
-<category>esb</category>
-<category>projects</category>
-<description><![CDATA[<div id="outline-container-org0b06e49" class="outline-2">
-<h2 id="org0b06e49">The Problem with Browser Bookmarks</h2>
-<div class="outline-text-2" id="text-org0b06e49">
-<p>
-If you are reading this, maybe you spend most of your day inside Emacs. You probably already use it for emails, RSS, file stuff, even browsing web pages. But then, why bookmarks are still stuck inside Firefox or Chrome?
-</p>
-
-<p>
-Bookmarks in browser just feel annoying when everything else is in Emacs. Like, you find a nice link while working in Emacs, but now you need to switch to browser just to save it. Not only that, your bookmarks are locked to some sync system from Google or Mozilla or someone else.
-</p>
-
-<p>
-But for us who like to own our data and keep things inside Emacs, I think there is a better way.
-</p>
-</div>
-</div>
-<div id="outline-container-orge2db721" class="outline-2">
-<h2 id="orge2db721">Enter ESB: Emacs Simple Bookmark</h2>
-<div class="outline-text-2" id="text-orge2db721">
-<p>
-So I made ESB. It's a small and simple bookmark manager that works inside Emacs. It also encrypts bookmarks, and you can sync them in any way you want.
-</p>
-
-<p>
-Idea is very basic: bookmarks are your data, so they should stay in your system, not in someone else’s cloud. Want to sync with GitHub? Go ahead. Self-hosted GitLab? Sure. Your own server? Even better.
-</p>
-</div>
-<div id="outline-container-org099714d" class="outline-3">
-<h3 id="org099714d">Technical Implementation</h3>
-<div class="outline-text-3" id="text-org099714d">
-<p>
-Bookmarks are saved in JSON file. Each one has URL, maybe description, and some tags. The cool part is the storage backend. By default it uses GPG to encrypt before saving:
-</p>
-
-<div class="org-src-container">
-<pre class="src src-elisp"><code>(defcustom esb-storage-backend 'gpg
-  "Storage backend for bookmarks."
-  :type '(choice (const :tag "GPG encrypted" gpg)
-                 (const :tag "Plain text" plain)
-                 (function :tag "Custom backend"))
-  :group 'esb)
-</code></pre>
-</div>
-
-<p>
-Because of GPG, you can put the bookmark file on public GitHub repo and it's still safe. I do this for my dotfiles. Also, ESB loads bookmarks in memory, so it feels fast. It only writes to file when you change something.
-</p>
-
-<p>
-You can use prefix args to filter by tag. This helps a lot when you have many bookmarks and want to find one doc or article you saved long time ago.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-orga8efaeb" class="outline-2">
-<h2 id="orga8efaeb">Why This Approach Makes Sense For Me</h2>
-<div class="outline-text-2" id="text-orga8efaeb">
-<p>
-The nice thing about keeping bookmarks in Emacs is not only workflow. It’s also about owning your stuff and making it flexible. You can grep them, version control them, backup with dotfiles, or write scripts to do whatever you want.
-</p>
-
-<p>
-Also, you're free from browser companies. Change browser? Bookmarks are still there. Change OS? Still there. Want to move to different system later? It's JSON, so export is easy.
-</p>
-
-<p>
-And if you sync with Git, you get history. Deleted bookmarks by mistake? <code>git revert</code>. Want to check what links you saved last year? <code>git log</code> can show.
-</p>
-</div>
-</div>
-<div id="outline-container-org459673a" class="outline-2">
-<h2 id="org459673a">The Limitations</h2>
-<div class="outline-text-2" id="text-org459673a">
-<p>
-But, let’s be honest. This setup is not for everyone. You need to set up GPG, Git repo, and remember to commit. If you just want bookmarks to work and don’t want to think too much, the browser way is easier.
-</p>
-
-<p>
-Also, ESB is only in Emacs. If you browse a lot outside Emacs, it’s not so nice. You can still look at the file, but not use the Emacs functions.
-</p>
-
-<p>
-GPG can also be tricky, especially when you use many computers with different configs. I try to explain this in the README, but it’s still harder than clicking “sync” in browser, of course.
-</p>
-</div>
-</div>
-<div id="outline-container-org5f862b9" class="outline-2">
-<h2 id="org5f862b9">Should You Use It?</h2>
-<div class="outline-text-2" id="text-org5f862b9">
-<p>
-If you live inside Emacs and care more about control than convenience, I think ESB is good for you. If you keep dotfiles in Git, run your own stuff, and like tools that play nice together, maybe try it.
-</p>
-
-<p>
-But if you just want bookmarks that sync and you don’t want to worry about how, then browser is better. That’s fine too, not everyone needs the same thing.
-</p>
-
-<p>
-If you’re curious, the code is on GitHub, AGPL license. PRs, issues, or just feedback are all welcome. It works fine for me, but I want to see how others use it too.
-</p>
-
-<p>
-GitHub link: <a href="https://github.com/0xhenrique/esb">https://github.com/0xhenrique/esb</a>
-</p>
-</div>
-</div>
-]]></description>
-</item>
-<item>
-<title>Pluto Review</title>
-<link>https://blog.unsubstantiate.com/posts/pluto-review.html</link>
-<guid>https://blog.unsubstantiate.com/posts/pluto-review.html</guid>
-<pubDate>Wed, 12 Feb 2025 06:17:00 +0000</pubDate>
-<category>anime</category>
-<category>review</category>
-<description><![CDATA[<div id="outline-container-orgbd6123b" class="outline-2">
-<h2 id="orgbd6123b">Summary</h2>
-<div class="outline-text-2" id="text-orgbd6123b">
-<p>
-I would dare to say that Pluto is an anime carried almost entirely by its direction and art, while its story leaves something to be desired in many respects. I had difficulties with the way the author approached the problems inherent in the type of narrative he chose. In this review, I won't go into the technical aspects of animation and direction since I don't have enough knowledge to evaluate them. My focus will be on the writing and storytelling.
-</p>
-</div>
-</div>
-<div id="outline-container-org03e0a7e" class="outline-2">
-<h2 id="org03e0a7e">The premise</h2>
-<div class="outline-text-2" id="text-org03e0a7e">
-
-<figure id="org14e4844">
-<img src="https://i.imgur.com/oEU9QPZ.jpeg" alt="oEU9QPZ.jpeg">
-
-</figure>
-
-<p>
-The story takes place in a world where artificial intelligence has evolved to the point where it is difficult to distinguish robots from humans. As expected of any work with this premise, the author uses this basis to raise reflections on humanity, ethics, morality and even religion. However, one of the biggest problems I found with Pluto was the attempt to draw a parallel between robots and slaves. On the surface, it may seem like a valid comparison, but it's not. The reason is simple: robots are not living beings, let alone humans.
-</p>
-
-<p>
-Although there is a significant difference between a simple calculator and a robot with advanced artificial intelligence capable of simulating human emotions, that doesn't make it valid to equate robots with slaves. However advanced an AI may become, it will still be <b><b>ARTIFICIAL</b></b>. The moment you suggest that these machines should have the same rights as humans, you are actually lowering the meaning of what it means to be human, equating us with mere codes and circuits.
-</p>
-
-<p>
-I believe that the two biggest flaws in the narrative are exactly these: the attempt to humanise the robots to the point of comparing them to slaves, and the implication that they possess genuine empathy. I'll explore these issues in more detail below.
-</p>
-</div>
-</div>
-<div id="outline-container-org6c8a7ac" class="outline-2">
-<h2 id="org6c8a7ac">Robots are not slaves</h2>
-<div class="outline-text-2" id="text-org6c8a7ac">
-
-<figure id="orgb70cd74">
-<img src="https://i.imgur.com/qV2kSo3.jpeg" alt="qV2kSo3.jpeg">
-
-</figure>
-
-<p>
-I hope I'm not using a Strawman fallacy here, but my impression is that the author is trying to generate empathy for the robots through this analogy. By portraying the conditions in which they lived before the implementation of the International Robot Laws, it is clear that the intention is to move the viewer, evoking feelings similar to those we experience when learning about the horrors of slavery in real history.
-</p>
-
-<p>
-However, there is a fundamental difference between the two cases: human emotions are real, while the emotions of robots are only <b><b>SIMULATIONS</b></b>. When an enslaved human being is forced to work under degrading conditions, both their body and their mind suffer real damage. Fear, fatigue, illness and death are concrete and <b><b>REAL</b></b> consequences. A robot, however advanced, merely simulates these states. Just as we feel empathy for fictional characters in a film, we can be moved by the robots in the story - but that doesn't make them comparable to humans.
-</p>
-</div>
-</div>
-<div id="outline-container-orgacbba7d" class="outline-2">
-<h2 id="orgacbba7d">Do robots have empathy?</h2>
-<div class="outline-text-2" id="text-orgacbba7d">
-
-<figure id="org8e7cba3">
-<img src="https://i.imgur.com/h64nW5I.jpeg" alt="h64nW5I.jpeg">
-
-</figure>
-
-<p>
-This is another point that the author deals with in a paradoxical way. At the same time as he tries to convince the viewer that robots are highly humanised, he himself exposes the limitations of this supposed empathy. The best example of this is Uran. In the anime, her ability to ‘feel’ human feelings is described as impressive. After Atom's death, we see that she has ‘suffered’, something that is perceptible to the people around her. However, this idea is contradicted when Uran realises that the pain of a boy, a victim of bullying, is much deeper than hers.
-</p>
-
-<p>
-This scene completely breaks the idea that robots can really feel like humans do. If even one of the world's most advanced machines, programmed to recognise and react to human emotions, shows less grief for losing her brother than a child who has been bullied, how can we equate these robots with human beings? This inconsistency ends up undermining the author's own proposal.
-</p>
-</div>
-</div>
-<div id="outline-container-org178b8c4" class="outline-2">
-<h2 id="org178b8c4">The Best Part</h2>
-<div class="outline-text-2" id="text-org178b8c4">
-
-<figure id="org1a5a9b0">
-<img src="https://i.imgur.com/FAFafwr.jpeg" alt="FAFafwr.jpeg">
-
-</figure>
-
-<p>
-For me, the highlight of Pluto remains the first episode. The story of Sir Duncan, an elderly musician who has lost his sight and starts living with North #2, one of the most advanced robots in the world, is well done. Apart from showing the horrors experienced by North #2 in the war, the episode also explores Duncan's childhood in a more satisfying way than the rest of the series. Even the soundtrack of this episode stands out, being more striking than that of the rest of the anime. I could even say that watching just the second half of the first episode gives you a better and rewarding experience than watching all the following episodes.
-</p>
-</div>
-</div>
-<div id="outline-container-org56d5779" class="outline-2">
-<h2 id="org56d5779">Conclusion</h2>
-<div class="outline-text-2" id="text-org56d5779">
-
-<figure id="org25e7d67">
-<img src="https://i.imgur.com/lTmfFfr.jpeg" alt="lTmfFfr.jpeg">
-
-</figure>
-
-<p>
-The end of the story is different from the rest of the series. Yes, I understand that inside Pluto was Sahad, a ‘good-hearted’ robot, but seeing his shell of hatred defeated with a few words from Atom made it feel like I was watching Naruto, not a work by Urasawa. All the hatred that motivated the destruction of the seven most advanced robots in the world was simply dispelled with a ‘hatred isn't worth it’. And no, this isn't just a problem with the anime adaptation - it's exactly the same in the manga. Even if Sahad was a robot with no bad intentions, Pluto was pure hatred, and seeing him defeated with such a simplistic cliché completely undermined the climax of the story.
-</p>
-
-<p>
-I also missed a more memorable soundtrack. There were several moments in the anime when the lack of an emotional music made some scenes less impactful than they could have been. Overall, the music in Pluto seems to serve more as a backdrop than as an element to intensify the emotions.
-</p>
-</div>
-</div>
-<div id="outline-container-orgaf88448" class="outline-2">
-<h2 id="orgaf88448">Final considerations</h2>
-<div class="outline-text-2" id="text-orgaf88448">
-
-<figure id="org701a11e">
-<img src="https://i.imgur.com/Gjtwhpn.jpeg" alt="Gjtwhpn.jpeg">
-
-</figure>
-
-<p>
-Pluto starts in a good spot, excellent direction and artwork, but it fails to explore its narrative and the problems presented. The attempt to equate robots with humans fails to sustain the complexity of this discussion. The first episode is exceptional, but overall the plot is very inconsistent. The anime ends in an anticlimactic and simplistic way.
-</p>
-
-<p>
-In the end, Pluto raises interesting questions, but fails to answer them reasonably.
-</p>
-</div>
-</div>
-]]></description>
-</item>
-<item>
 <title>Why I Chose Guix Over Nix</title>
 <link>https://blog.unsubstantiate.com/posts/why-i-chose-guix-over-nix.html</link>
 <guid>https://blog.unsubstantiate.com/posts/why-i-chose-guix-over-nix.html</guid>
@@ -319,11 +78,11 @@ In the end, Pluto raises interesting questions, but fails to answer them reasona
 <description><![CDATA[<p>
 I've been using NixOS for quite some time, but somehow I ended up with Guix. In this article I will try to write about the reasons why I don't use Nix anymore.
 </p>
-<div id="outline-container-org1e32f5f" class="outline-2">
-<h2 id="org1e32f5f">The Emacs &gt; Elisp &gt; SICP &gt; Scheme pipeline</h2>
-<div class="outline-text-2" id="text-org1e32f5f">
+<div id="outline-container-org094f03d" class="outline-2">
+<h2 id="org094f03d">The Emacs &gt; Elisp &gt; SICP &gt; Scheme pipeline</h2>
+<div class="outline-text-2" id="text-org094f03d">
 
-<figure id="org1d24eb9">
+<figure id="org74c63d0">
 <img src="https://i.imgur.com/ouSS2fe.png" alt="ouSS2fe.png">
 
 </figure>
@@ -343,9 +102,9 @@ That was when I finally decided to read the SICP and, consequently, learn Scheme
 </p>
 </div>
 </div>
-<div id="outline-container-org9d3d43b" class="outline-2">
-<h2 id="org9d3d43b">The Nix Language is not easy to write</h2>
-<div class="outline-text-2" id="text-org9d3d43b">
+<div id="outline-container-org2ca6bce" class="outline-2">
+<h2 id="org2ca6bce">The Nix Language is not easy to write</h2>
+<div class="outline-text-2" id="text-org2ca6bce">
 <p>
 And that alone is huge win for Guix. Configuring Nix packages was a pain in the ass. Not because you need to set everything up from scratch (that's not even a problem), but because the language is confusing as hell and the documentation doesn't help. It's not a secret, everywhere you go on the internet you will find people complaining about how the Nix language is hard to grasp, but no because it is complex, just because it lacks proper documentation. You can't be sure to find what you're looking for. All the information is fragmented on the internet, there is not a place where you can just find what you're looking for.
 At the end of the day you spend more time guessing "where the information is" rather "how to do X".
@@ -353,7 +112,7 @@ For instance, here's a comparison between the figlet package ported to Nix and t
 </p>
 
 
-<figure id="org06e1697">
+<figure id="org940106b">
 <img src="https://i.imgur.com/9epJ4qs.png" alt="9epJ4qs.png">
 
 </figure>
@@ -368,11 +127,11 @@ Guix solves that. It's not like you need to learn a complex language to start wi
 </p>
 </div>
 </div>
-<div id="outline-container-org3357e19" class="outline-2">
-<h2 id="org3357e19">The LISP way of life</h2>
-<div class="outline-text-2" id="text-org3357e19">
+<div id="outline-container-org5d39b62" class="outline-2">
+<h2 id="org5d39b62">The LISP way of life</h2>
+<div class="outline-text-2" id="text-org5d39b62">
 
-<figure id="org4d86ea1">
+<figure id="org07102fd">
 <img src="https://imgs.xkcd.com/comics/lisp_cycles.png" alt="lisp_cycles.png">
 
 </figure>
@@ -394,9 +153,9 @@ To be honest I don't see a point in learning such a complex language as Nix just
 </p>
 </div>
 </div>
-<div id="outline-container-org6ef1efe" class="outline-2">
-<h2 id="org6ef1efe">Guix is Free (as in Freedom)</h2>
-<div class="outline-text-2" id="text-org6ef1efe">
+<div id="outline-container-orgaa1bd23" class="outline-2">
+<h2 id="orgaa1bd23">Guix is Free (as in Freedom)</h2>
+<div class="outline-text-2" id="text-orgaa1bd23">
 <p>
 Guix places more emphasis on software freedom and adheres to the FSF standards for ethical distros.
 </p>
@@ -406,39 +165,12 @@ Yes, I do use some proprietary software, but that's something I want to change. 
 </p>
 
 
-<figure id="orge7d77e6">
+<figure id="orgb6ef6ea">
 <img src="https://preview.redd.it/7ozal346p6kz.png?auto=webp&amp;s=f1058e3a298c411182de3a9bd788f65cec5d1bc1" alt="7ozal346p6kz.png?auto=webp&amp;s=f1058e3a298c411182de3a9bd788f65cec5d1bc1">
 
 </figure>
 </div>
 </div>
-]]></description>
-</item>
-<item>
-<title>Guix Wallpapers</title>
-<link>https://blog.unsubstantiate.com/posts/guix-wallpapers.html</link>
-<guid>https://blog.unsubstantiate.com/posts/guix-wallpapers.html</guid>
-<pubDate>Fri, 20 Sep 2024 15:01:00 +0100</pubDate>
-<category>guix</category>
-<category>wallpaper</category>
-<category>ricing</category>
-<description><![CDATA[<p>
-I've been using Guix for quite some time now. It's been a great experience so far.
-Here are some wallpapers I've been collecting for my Guix desktop.
-</p>
-
-
-<p>
-<img src="https://i.imgur.com/se5Qk6P.png" alt="se5Qk6P.png">
-<img src="https://i.imgur.com/bYxUNO7.png" alt="bYxUNO7.png">
-<img src="https://i.imgur.com/KT1Uo39.png" alt="KT1Uo39.png">
-<img src="https://i.imgur.com/LuEaj38.png" alt="LuEaj38.png">
-<img src="https://i.imgur.com/IGCGrEI.png" alt="IGCGrEI.png">
-<img src="https://i.imgur.com/OyOJUyY.png" alt="OyOJUyY.png">
-<img src="https://i.imgur.com/eb0qu4z.png" alt="eb0qu4z.png">
-<img src="https://i.imgur.com/UyKmkHr.png" alt="UyKmkHr.png">
-<img src="https://i.imgur.com/yXVVoH8.png" alt="yXVVoH8.png">
-</p>
 ]]></description>
 </item>
 <item>
@@ -455,7 +187,7 @@ Shame on me for not taking my camera with me that day. I'm not a fan of smartpho
 </p>
 
 
-<figure id="org5f2c7ee">
+<figure id="org07e1adb">
 <img src="https://i.imgur.com/ATjnpyl.jpeg" alt="ATjnpyl.jpeg">
 
 </figure>
@@ -465,7 +197,7 @@ According to Wikipedia, Nazaré is one of the most traditional Portuguese fishin
 </p>
 
 
-<figure id="orge3cdd8a">
+<figure id="org719d8aa">
 <img src="https://i.imgur.com/GwZIh3p.jpeg" alt="GwZIh3p.jpeg">
 
 </figure>
@@ -487,9 +219,9 @@ I plan to go back there in the winter, but this time I will remember to take my 
 <pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
 <category>blogs</category>
 <category>links</category>
-<description><![CDATA[<div id="outline-container-org31fdcc5" class="outline-2">
-<h2 id="org31fdcc5">General Findings</h2>
-<div class="outline-text-2" id="text-org31fdcc5">
+<description><![CDATA[<div id="outline-container-org10c746b" class="outline-2">
+<h2 id="org10c746b">General Findings</h2>
+<div class="outline-text-2" id="text-org10c746b">
 <ul class="org-ul">
 <li>Pure gold from the 90s: <a href="https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation">https://lunduke.substack.com/p/the-computers-used-to-do-3d-animation</a></li>
 <li>Symbolics Internet Museum: <a href="https://symbolics.com/museum/">https://symbolics.com/museum/</a></li>
@@ -501,9 +233,9 @@ I plan to go back there in the winter, but this time I will remember to take my 
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc7827a5" class="outline-2">
-<h2 id="orgc7827a5">Neocities</h2>
-<div class="outline-text-2" id="text-orgc7827a5">
+<div id="outline-container-orgf0f8fe1" class="outline-2">
+<h2 id="orgf0f8fe1">Neocities</h2>
+<div class="outline-text-2" id="text-orgf0f8fe1">
 <ul class="org-ul">
 <li>Lainzine (Lain Magazine): <a href="https://lainzine.org/">https://lainzine.org/</a></li>
 <li>About Software Privacy and other topics: <a href="https://digdeeper.neocities.org/">https://digdeeper.neocities.org/</a></li>
@@ -513,9 +245,9 @@ I plan to go back there in the winter, but this time I will remember to take my 
 </ul>
 </div>
 </div>
-<div id="outline-container-org6617ce7" class="outline-2">
-<h2 id="org6617ce7">Internet Archive Findings</h2>
-<div class="outline-text-2" id="text-org6617ce7">
+<div id="outline-container-orgfe3986b" class="outline-2">
+<h2 id="orgfe3986b">Internet Archive Findings</h2>
+<div class="outline-text-2" id="text-orgfe3986b">
 <ul class="org-ul">
 <li>Oh! PC (Jul 01 1990) [Content in Japanese]: <a href="https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up">https://archive.org/details/oh-pc-issue-127-jul-01-1990/Oh%21%20PC%20Issue%20127%20%28Jul%2001%201990%29/mode/2up</a></li>
 <li>Comptiq Manazine [Content in Japanese]: <a href="https://archive.org/search?query=comptiq">https://archive.org/search?query=comptiq</a></li>
@@ -524,9 +256,9 @@ I plan to go back there in the winter, but this time I will remember to take my 
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcb7cd4f" class="outline-2">
-<h2 id="orgcb7cd4f">Websites I visit from time to time</h2>
-<div class="outline-text-2" id="text-orgcb7cd4f">
+<div id="outline-container-orgb66b7d9" class="outline-2">
+<h2 id="orgb66b7d9">Websites I visit from time to time</h2>
+<div class="outline-text-2" id="text-orgb66b7d9">
 <ul class="org-ul">
 <li>A <code>~modern~</code> Javascript approach to SICP: <a href="https://sicp.sourceacademy.org/">https://sicp.sourceacademy.org/</a></li>
 <li>A blog by Sam Greydanus: <a href="https://greydanus.github.io/">https://greydanus.github.io/</a></li>
@@ -542,161 +274,6 @@ I plan to go back there in the winter, but this time I will remember to take my 
 <p>
 <b><b>Also, if you don't want me to list your website here, feel free to also contact me via email so I can remove it.</b></b>
 </p>
-</div>
-</div>
-]]></description>
-</item>
-<item>
-<title>Lum - Linux Ubiquitous Marker</title>
-<link>https://blog.unsubstantiate.com/posts/lum.html</link>
-<guid>https://blog.unsubstantiate.com/posts/lum.html</guid>
-<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
-<category>projects</category>
-<category>programming</category>
-<category>clojure</category>
-<category>lum</category>
-<description><![CDATA[<p>
-Link: <a href="https://github.com/0xhenrique/lum">https://github.com/0xhenrique/lum</a>
-</p>
-
-<p>
-Lum is a project I started as a way to escape the feeling of being tied to the web-browser when it comes to bookmarks.
-The objective is relatively simple, to have access to my bookmarks outside of the browser. This way I could call my bookmarks from anywhere on the computer, whether from Vim, Emacs, the browser itself, the window manager or wherever.
-I'm still not sure if I'm going to turn this project into a CLI tool or a library. I still need to try to integrate Lum with some other tool and evaluate which points I failed, which ones I need to improve and where I got things right.
-</p>
-
-<p>
-I started using the Rust language, but I realized that I wasn't familiar enough with the language to do this. So I left Rust aside for a while and took advantage of the situation to rewrite Lum using Clojure, since I had been planning to put it into practice for a while.
-</p>
-
-<p>
-This was my first more "serious" project using Clojure, so a lot of things are out of place, a lot of rough edges, a lot of design mistakes, etc.
-For example, I'm using JSON to save the bookmarks, but to be honest I don't know if I'll keep this format until the end.
-I'm still evaluating whether this would be the most practical and quickest way, considering that I already accumulated more than 12 thousand bookmarks at the height of my NEET time.
-I don't think parsing 12 thousand objects in JSON is efficient, but it's something I still need to test in practice.
-But at least it helped me get better grasp of a Lisp language. I still intend to revisit this project sometime in the future, maybe even restructure it from scratch to fix the mistakes I made.
-For now, I don't think it can replace browser bookmarks, but it's something I'll focus on more in my next iteration with Lum.
-</p>
-<div id="outline-container-org3379a4b" class="outline-2">
-<h2 id="org3379a4b">Running Lum</h2>
-<div class="outline-text-2" id="text-org3379a4b">
-<p>
-Although it is not really necessary to run this program, having fzf and xclip would be great if you want to integrate with other programs. A pretty useful command to fetch your bookmarks would be:
-</p>
-<div class="org-src-container">
-<pre class="src src-bash"><code>$ lum -l | fzf | xclip -selection clipboard
-</code></pre>
-</div>
-</div>
-</div>
-<div id="outline-container-orgb2b20aa" class="outline-2">
-<h2 id="orgb2b20aa">Integration with Emacs</h2>
-<div class="outline-text-2" id="text-orgb2b20aa">
-<p>
-While I'm not deploying binary packages to Lum, I can check my bookmarks through Emacs with a very simple function:
-</p>
-<div class="org-src-container">
-<pre class="src src-emacs-lisp"><code>(defun pache/my-consult-bookmark ()
-  "Select a bookmark using `completing-read` and copy it to the clipboard."
-  (interactive)
-  (let* ((candidates (split-string (shell-command-to-string "java -jar ~/path/to/lum-1.0.0-SNAPSHOT-standalone.jar -l") "\n" t))
-         (selection (completing-read "Select bookmark: " candidates)))
-    (when selection
-      (kill-new selection)
-      (message "Copied to clipboard: %s" selection))))
-(global-set-key (kbd "C-c b") 'pache/my-consult-bookmark)
-</code></pre>
-</div>
-</div>
-</div>
-]]></description>
-</item>
-<item>
-<title>Monogatari - Text Editor in Python</title>
-<link>https://blog.unsubstantiate.com/posts/monogatari.html</link>
-<guid>https://blog.unsubstantiate.com/posts/monogatari.html</guid>
-<pubDate>Sat, 17 Aug 2024 08:57:00 +0100</pubDate>
-<category>projects</category>
-<category>python</category>
-<description><![CDATA[<p>
-Monogatari is a text editor built with Python using the Tkinter GUI library.
-<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/shinobu.gif" alt="shinobu.gif">
-</p>
-<div id="outline-container-org2ece22d" class="outline-2">
-<h2 id="org2ece22d">Installation and usage</h2>
-<div class="outline-text-2" id="text-org2ece22d">
-<p>
-Assuming you already have Python installed in your machine:
-</p>
-<div class="org-src-container">
-<pre class="src src-bash"><code>$ git clone git@github.com:all123all/monogatari.git
-$ cd monogatari
-$ python monogatari.py
-</code></pre>
-</div>
-
-<p>
-If you're using Linux you probably will need to install tk manually:
-</p>
-
-<div class="org-src-container">
-<pre class="src src-bash"><code>//Arch based distros
-$ sudo pacman -S tk
-//For Ubuntu based
-$ sudo apt-get install tk
-</code></pre>
-</div>
-</div>
-</div>
-<div id="outline-container-orga843ed4" class="outline-2">
-<h2 id="orga843ed4">Goals</h2>
-<div class="outline-text-2" id="text-orga843ed4">
-<ul class="org-ul">
-<li>Basic text editor functionalities (create file, open file, exit etc.)</li>
-<li>Black background and a colorpicker option to choose another color</li>
-<li class="off"><code>[&nbsp;]</code> Test routine for the basic functionalities</li>
-<li class="off"><code>[&nbsp;]</code> Release a package</li>
-<li class="off"><code>[&nbsp;]</code> The close function is being called even when the file isn't modified</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-org6d4d472" class="outline-2">
-<h2 id="org6d4d472">Contribute to MONOGATARI - Text Editor</h2>
-<div class="outline-text-2" id="text-org6d4d472">
-<ul class="org-ul">
-<li>Click the fork button on top right</li>
-<li>Git clone your fork</li>
-<li>Connect with my repo:</li>
-</ul>
-<div class="org-src-container">
-<pre class="src src-bash"><code>$ git remote add all123all git://github.com/all123all/monogatari
-$ git remote -v
-</code></pre>
-</div>
-
-<p>
-You are now ready to start to code! Just do as always:
-</p>
-<div class="org-src-container">
-<pre class="src src-bash"><code>$ git add .
-$ git commit -m "fix: something that was fixed"
-$ git push
-</code></pre>
-</div>
-
-<p>
-Then you can create a pull request right here on Github. Just go to the Pull Requests tab and select `New pull request` button to do so.
-</p>
-</div>
-</div>
-<div id="outline-container-orge847094" class="outline-2">
-<h2 id="orge847094">Screenshots</h2>
-<div class="outline-text-2" id="text-orge847094">
-
-<figure id="org96179a4">
-<img src="https://raw.githubusercontent.com/henrique-marques-vsoft/monogatari/master/pics/print.png" alt="print.png">
-
-</figure>
 </div>
 </div>
 ]]></description>

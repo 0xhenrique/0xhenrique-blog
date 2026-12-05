@@ -1,6 +1,7 @@
 #+title: Managing Bookmarks in Emacs: Why I Built ESB
 #+date: <2025-05-30 08:57>
 #+filetags: emacs esb projects
+#+draft: t
 
 * The Problem with Browser Bookmarks
 

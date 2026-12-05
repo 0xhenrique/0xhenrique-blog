@@ -1,6 +1,7 @@
-#+title: Pluto Review
+#+title: I watched Pluto
 #+date: <2025-02-12 06:17>
-#+filetags: anime review
+#+filetags: anime
+#+draft: t
 
 ** Summary
 

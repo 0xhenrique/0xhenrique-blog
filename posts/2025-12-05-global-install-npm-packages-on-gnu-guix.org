@@ -1,6 +1,5 @@
 #+title: Global Install NPM Packages on GNU Guix
 #+date: <2025-12-05 18:21>
-#+description: How to make npm install --global work on Guix
 #+filetags: web guix
 
 This post is not exactly a tutorial, but rather a record for myself. I've already needed to configure npm on Guix a few times and, inevitably, I ended up forgetting the steps when I installed the system again. To avoid wasting time in the future, I leave here the procedure that always solves the problem for me.
