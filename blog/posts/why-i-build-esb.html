@@ -7,7 +7,7 @@
 <title>Managing Bookmarks in Emacs: Why I Built ESB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400;1,7..72,700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../favicon.ico">
 <link rel="alternate" type="application/rss+xml" title="0xhenrique" href="../rss.xml">
@@ -26,9 +26,9 @@
 <article>
 <h1>Managing Bookmarks in Emacs: Why I Built ESB</h1>
 <p class="dim">30 May 2025</p>
-<div id="outline-container-org78ea422" class="outline-2">
-<h2 id="org78ea422">The Problem with Browser Bookmarks</h2>
-<div class="outline-text-2" id="text-org78ea422">
+<div id="outline-container-org1095ed0" class="outline-2">
+<h2 id="org1095ed0">The Problem with Browser Bookmarks</h2>
+<div class="outline-text-2" id="text-org1095ed0">
 <p>
 If you are reading this, maybe you spend most of your day inside Emacs. You probably already use it for emails, RSS, file stuff, even browsing web pages. But then, why bookmarks are still stuck inside Firefox or Chrome?
 </p>
@@ -42,9 +42,9 @@ But for us who like to own our data and keep things inside Emacs, I think there 
 </p>
 </div>
 </div>
-<div id="outline-container-org08adc57" class="outline-2">
-<h2 id="org08adc57">Enter ESB: Emacs Simple Bookmark</h2>
-<div class="outline-text-2" id="text-org08adc57">
+<div id="outline-container-org8d88ca8" class="outline-2">
+<h2 id="org8d88ca8">Enter ESB: Emacs Simple Bookmark</h2>
+<div class="outline-text-2" id="text-org8d88ca8">
 <p>
 So I made ESB. It's a small and simple bookmark manager that works inside Emacs. It also encrypts bookmarks, and you can sync them in any way you want.
 </p>
@@ -53,9 +53,9 @@ So I made ESB. It's a small and simple bookmark manager that works inside Emacs.
 Idea is very basic: bookmarks are your data, so they should stay in your system, not in someone else’s cloud. Want to sync with GitHub? Go ahead. Self-hosted GitLab? Sure. Your own server? Even better.
 </p>
 </div>
-<div id="outline-container-org47dd08c" class="outline-3">
-<h3 id="org47dd08c">Technical Implementation</h3>
-<div class="outline-text-3" id="text-org47dd08c">
+<div id="outline-container-org3e4c2d3" class="outline-3">
+<h3 id="org3e4c2d3">Technical Implementation</h3>
+<div class="outline-text-3" id="text-org3e4c2d3">
 <p>
 Bookmarks are saved in JSON file. Each one has URL, maybe description, and some tags. The cool part is the storage backend. By default it uses GPG to encrypt before saving:
 </p>
@@ -80,9 +80,9 @@ You can use prefix args to filter by tag. This helps a lot when you have many bo
 </div>
 </div>
 </div>
-<div id="outline-container-org789b3c3" class="outline-2">
-<h2 id="org789b3c3">Why This Approach Makes Sense For Me</h2>
-<div class="outline-text-2" id="text-org789b3c3">
+<div id="outline-container-org50ea80b" class="outline-2">
+<h2 id="org50ea80b">Why This Approach Makes Sense For Me</h2>
+<div class="outline-text-2" id="text-org50ea80b">
 <p>
 The nice thing about keeping bookmarks in Emacs is not only workflow. It’s also about owning your stuff and making it flexible. You can grep them, version control them, backup with dotfiles, or write scripts to do whatever you want.
 </p>
@@ -96,9 +96,9 @@ And if you sync with Git, you get history. Deleted bookmarks by mistake? <code>g
 </p>
 </div>
 </div>
-<div id="outline-container-org405f746" class="outline-2">
-<h2 id="org405f746">The Limitations</h2>
-<div class="outline-text-2" id="text-org405f746">
+<div id="outline-container-org61b8dc7" class="outline-2">
+<h2 id="org61b8dc7">The Limitations</h2>
+<div class="outline-text-2" id="text-org61b8dc7">
 <p>
 But, let’s be honest. This setup is not for everyone. You need to set up GPG, Git repo, and remember to commit. If you just want bookmarks to work and don’t want to think too much, the browser way is easier.
 </p>
@@ -112,9 +112,9 @@ GPG can also be tricky, especially when you use many computers with different co
 </p>
 </div>
 </div>
-<div id="outline-container-orgd874da5" class="outline-2">
-<h2 id="orgd874da5">Should You Use It?</h2>
-<div class="outline-text-2" id="text-orgd874da5">
+<div id="outline-container-org717d608" class="outline-2">
+<h2 id="org717d608">Should You Use It?</h2>
+<div class="outline-text-2" id="text-org717d608">
 <p>
 If you live inside Emacs and care more about control than convenience, I think ESB is good for you. If you keep dotfiles in Git, run your own stuff, and like tools that play nice together, maybe try it.
 </p>

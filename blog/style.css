@@ -6,13 +6,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9; --link-style: normal;
+    --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #fff; --visited: #fff; --link-style: normal;
     --border: #555; --code-bg: #262626;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #8ab4f8; --visited: #c58af9; --link-style: normal;
+  --bg: #1b1b1b; --fg: #ddd; --dim: #999; --link: #fff; --visited: #fff; --link-style: normal;
   --border: #555; --code-bg: #262626;
   color-scheme: dark;
 }
@@ -20,7 +20,7 @@
 body {
   max-width: 45em; margin: 1em auto; padding: 0 .7em;
   background: var(--bg); color: var(--fg);
-  font-family: "Iosevka Charon", monospace; line-height: 1.5;
+  font-family: "Literata", serif; line-height: 1.5;
 }
 a { color: var(--link); font-style: var(--link-style); }
 a:visited { color: var(--visited); }
@@ -34,10 +34,11 @@ nav a { margin-right: .6em; }
 }
 
 article h2 { margin-bottom: .2em; }
+article h2 a { font-style: italic; }
 article h2 + .dim, h1 + .dim { margin-top: 0; }
 .post-list { padding-left: 1.2em; }
 
-pre, code { font-family: inherit; font-size: .95em; }
+pre, code { font-family: "IBM Plex Mono", monospace; font-size: .85em; }
 pre {
   background: var(--code-bg); border: 1px solid var(--border);
   padding: .5em .7em; overflow-x: auto; line-height: 1.3;
